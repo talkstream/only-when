@@ -11,7 +11,7 @@ https://github.com/anthropics/claude-code/issues/120417
     /only-when:setup
 
 Until you say yes to a change, your settings stay as they are and every hook runs.
-Checked on Claude Code 2.1.358 and macOS 27.3.
+Checked on Claude Code 2.1.358, on macOS 26 and 27 and Ubuntu 26.04.
 
 At the install Claude Code may warn you that the hooks of this mod could approve or
 rewrite your tool calls. It says that of any mod that listens to them, for it does not
