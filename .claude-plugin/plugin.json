@@ -1,0 +1,10 @@
+{
+  "name": "only-when",
+  "version": "0.1.0",
+  "description": "One place for your checks and recurring jobs. You say when each hook matters, and on every other tool call it is not started; a job runs once for all open sessions. Begins in shadow mode, where every hook still runs and a wrong condition is written down.",
+  "author": {
+    "name": "Arseniy Kamyshev",
+    "url": "https://github.com/talkstream"
+  },
+  "license": "MIT"
+}

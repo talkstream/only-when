@@ -1,0 +1,35 @@
+name: A hook slept when it should have spoken
+description: The report that matters most here
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Move `only-when.json` away first, if you have not: every hook runs again from the next call on.
+        Please do not paste the call, its input or your transcripts. They can hold passwords. Describe them in your own words.
+        If the gate slept although its own condition should have woken it, do not write here: that is a hole in only-when, see SECURITY.md.
+  - type: textarea
+    id: hook
+    attributes:
+      label: What the hook is for, and what it should have said
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Its entry in only-when.json
+      description: Without the paths and hashes, if you would rather not show them
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What in the call should have woken it, and why the condition did not
+      description: As far as you know. A word that was put together, a file, another tool
+  - type: input
+    id: versions
+    attributes:
+      label: Claude Code, only-when and system
+      placeholder: 2.1.358, 0.1.0, macOS 27.3
+    validations:
+      required: true

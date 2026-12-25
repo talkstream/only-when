@@ -1,0 +1,21 @@
+set,way,kind,repeat,calls,cpu,step,load,version
+plugins,none,quiet,0,200,2.1674,0.0092,1.5,2.1.358
+plugins,as is,quiet,0,200,13.8127,0.06152,1.5,2.1.358
+plugins,as is,quiet,1,200,13.8843,0.06139,1.5,2.1.358
+plugins,none,quiet,1,200,2.2206,0.00924,1.5,2.1.358
+plugins,as is,quiet,2,200,13.9307,0.06183,1.4,2.1.358
+plugins,none,quiet,2,200,2.1494,0.00902,1.4,2.1.358
+plugins,as is,quiet,3,200,13.9481,0.06195,1.7,2.1.358
+plugins,none,quiet,3,200,2.1619,0.00929,1.6,2.1.358
+plugins,as is,quiet,4,200,14.047,0.0624,1.5,2.1.358
+plugins,none,quiet,4,200,2.1474,0.0091,1.6,2.1.358
+plugins,none,quiet,5,200,2.1403,0.00899,1.6,2.1.358
+plugins,as is,quiet,5,200,14.1874,0.06314,1.8,2.1.358
+plugins,as is,quiet,6,200,14.0093,0.06234,2.0,2.1.358
+plugins,none,quiet,6,200,2.1539,0.00899,2.0,2.1.358
+plugins,none,quiet,7,200,2.1613,0.00914,2.2,2.1.358
+plugins,as is,quiet,7,200,14.0513,0.06248,2.1,2.1.358
+plugins,as is,quiet,8,200,14.0288,0.06243,2.1,2.1.358
+plugins,none,quiet,8,200,2.191,0.00925,2.0,2.1.358
+plugins,none,quiet,9,200,2.1674,0.00908,2.0,2.1.358
+plugins,as is,quiet,9,200,14.0439,0.06246,1.9,2.1.358

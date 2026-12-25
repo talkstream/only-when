@@ -1,0 +1,6 @@
+{
+  "name": "only-when",
+  "owner": { "name": "Arseniy Kamyshev", "url": "https://github.com/talkstream" },
+  "description": "Checks that run when they matter, jobs that run once for all your sessions",
+  "plugins": [{ "name": "only-when", "source": "./" }]
+}

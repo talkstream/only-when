@@ -1,0 +1,6 @@
+{
+  "description": "Keeps a gate in front of each hook you described, so that it is started only for a call it can have something to say about; counts what the hooks cost; runs your recurring jobs once for all open sessions",
+  "modules": [
+    "./register.ts"
+  ]
+}

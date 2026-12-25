@@ -1,0 +1,4 @@
+# Claude Code writes it beside a mod it loads with --plugin-dir
+/tsconfig.json
+/bench/raw.jsonl
+__pycache__/
