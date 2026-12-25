@@ -2,7 +2,7 @@
 
 only-when is working towards one promise: a hook sleeps only where it has been shown to have nothing to say, and when in doubt, it runs.
 
-Version 0.1 has been through tests and scripted sessions, not yet through daily work. The steps have an order and no dates. To help, start with [AGENTS.md](AGENTS.md).
+Version 0.1 has been through tests, scripted sessions and [one day of daily work](https://github.com/anthropics/claude-code/issues/120417#issuecomment-8069837782) in shadow mode, where no missed call was found. Ten of my own hooks have been allowed to sleep since 25 December 2026. The steps have an order and no dates. To help, start with [AGENTS.md](AGENTS.md).
 
 ## Now: when in doubt, the hook runs
 
