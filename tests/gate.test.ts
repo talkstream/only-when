@@ -78,6 +78,9 @@ _ow_gate
     ).toBe(
       `case "$_ow_i" in *'"tool_name":"mcp__x__'*|*'"tool_name":"Edit"'*|*'"agent_type":"sec:'*|*'"cwd":"'*/site*|*'"tool_input":'*rm[!01]*|*'"tool_input":'*a\\ b*) _ow_w=1;; esac`,
     )
+    expect(gate({ tool: ['Bash'] }), 'and its second name').toContain(
+      `case "$_ow_i" in *'"tool_name":"Bash"'*|*'"tool_name":"Monitor"'*) _ow_w=1;; esac`,
+    )
     // An input in a form it was not written for wakes the hook.
     const after = { name: 'guard', event: 'PostToolUse', run: 'guard.sh' }
     expect(

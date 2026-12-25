@@ -105,6 +105,20 @@ describe('decide', () => {
     ).toBe(true)
   })
 
+  test('a tool in a condition goes by its second name, too, as in a matcher', () => {
+    const holds = (tool: string, wanted: string): boolean =>
+      needs({ ...CALL, tool }, { tool: [wanted] })
+    expect(
+      ['Bash', 'B*', 'Monitor', 'Edit'].map(x => holds('Monitor', x)),
+    ).toEqual([true, true, true, false])
+    expect(['Task', 'Agent', 'Bash'].map(x => holds('Agent', x))).toEqual([
+      true,
+      true,
+      false,
+    ])
+    expect(holds('Bash', 'Monitor')).toBe(false)
+  })
+
   test('what is not known, not said or too long to look through needs the hook', () => {
     const { mode: _, ...modeless } = CALL
     expect(needs(modeless, { mode: ['plan'] })).toBe(true)

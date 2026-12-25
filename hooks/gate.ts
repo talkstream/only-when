@@ -3,7 +3,7 @@
 // command hook anyway, so asking the gate costs a few milliseconds and saves the
 // hook's own start. A gate ends the shell, or gives the input back and steps aside,
 // and the command in the settings goes on as written.
-import { type Check, LONGEST, isEmpty } from './decide'
+import { type Check, LONGEST, isEmpty, toolsOf } from './decide'
 import { toShell } from './glob'
 
 /** The folder of the gates, in the settings folder. */
@@ -87,7 +87,7 @@ export const gateOf = (
     file = [],
   } = when
   const words = [
-    ...tool.map(x => field('tool_name', x)),
+    ...tool.flatMap(toolsOf).map(x => field('tool_name', x)),
     ...mode.map(x => field('permission_mode', x)),
     ...agent.map(x => field('agent_type', x)),
     ...cwd.map(x => `*'"cwd":"'*${toShell(x)}*`),

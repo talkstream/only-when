@@ -110,6 +110,14 @@ export const matches = (matcher: string | undefined, tool: string): boolean => {
 
 const named = (name: string, wanted: string): boolean =>
   wanted.endsWith('*') ? name.startsWith(wanted.slice(0, -1)) : name === wanted
+/**
+ * A tool in a condition means what it means in a matcher: `Bash` holds for a
+ * Monitor command, too.
+ */
+export const toolsOf = (wanted: string): string[] => [
+  wanted,
+  ...Object.keys(SECOND).filter(tool => named(SECOND[tool] ?? '', wanted)),
+]
 export const isEmpty = (when: When): boolean =>
   Object.values(when).every(kind => kind.length === 0)
 
@@ -125,7 +133,7 @@ export const isNeeded = (
   isEmpty(when) ||
   call.text.length > LONGEST ||
   isIn(when.input, call.text) ||
-  (when.tool ?? []).some(wanted => named(call.tool, wanted)) ||
+  (when.tool ?? []).flatMap(toolsOf).some(wanted => named(call.tool, wanted)) ||
   isIn(when.cwd, JSON.stringify(call.cwd)) ||
   (when.mode ?? []).some(
     mode => call.mode === undefined || call.mode === mode,

@@ -52,9 +52,9 @@ for (let k = 0; k < Number(process.argv[3] ?? 100); k += 1) {
   const some = (all, p) => (rnd(p) ? [] : [pick(all)])
   const when = {
     input: Array.from({ length: 1 + rnd(3) }, () => pick(WORDS)), cwd: some(['wo*k', '/ot[!a-z]', "o'c", '/work[!a-z]'], 5), mode: some(['plan'], 6),
-    agent: some(['sec:*', 'one'], 6), tool: some(['Bash', 'Edit', 'mcp__x__*'], 12), file: some(['{cwd}/.f/rule*.md', '~/.f/there.md', '~/.f/gone.md', '{cwd}/.f/no*.md', '{cwd}/.f/*.md', '~/.f/*.txt'], 6),
+    agent: some(['sec:*', 'one'], 6), tool: some(['Bash', 'Edit', 'mcp__x__*', 'Task', 'B*'], 12), file: some(['{cwd}/.f/rule*.md', '~/.f/there.md', '~/.f/gone.md', '{cwd}/.f/no*.md', '{cwd}/.f/*.md', '~/.f/*.txt'], 6),
   }
-  const event = pick(['PreToolUse', 'PostToolUse']), tool = pick(['Bash', 'Edit', 'Write', 'mcp__x__y']), mode = pick(['default', 'plan']), agent = pick([undefined, 'sec:scan', 'one', 'other']), cwd = pick(['/work', '/other', "/o'c"])
+  const event = pick(['PreToolUse', 'PostToolUse']), tool = pick(['Bash', 'Edit', 'Write', 'mcp__x__y', 'Monitor', 'Agent']), mode = pick(['default', 'plan']), agent = pick([undefined, 'sec:scan', 'one', 'other']), cwd = pick(['/work', '/other', "/o'c"])
   const input = { command: pick(TEXTS) + ' ' + pick(TEXTS), description: pick(TEXTS) }, answer = { stdout: pick(TEXTS) }
   const how = pick(Object.keys(HOOKS)), state = pick(STATES), run = HOOKS[how]
   const check = { name: 'own', event, run, when, files: { [own]: sha, [lib]: sha } }
@@ -112,6 +112,8 @@ const CALLS = [
   ['input', { input: ['"command":"vercel'] }, formsOf(before, 'tool_input')],
   ['tool', { tool: ['Bash'] }, { 'the name only in the input': without({ ...before, tool_input: { command: 'x', tool_name: 'Edit' } }, 'tool_name') }],
   ['agent', { agent: ['sec:*'] }, { 'the type only in the input': without({ ...before, tool_input: { command: 'x', agent_type: 'other' } }, 'agent_type') }],
+  // A hook on Bash is started for a Monitor command, too.
+  ['tool', { tool: ['Bash'] }, { 'the other name of the tool': JSON.stringify({ ...before, tool_name: 'Monitor' }) }],
   // Whatever comes, the hook gets it to the byte. (But for empty lines at the very end: `$(cat)` drops them, and to JSON they are nothing.)
   ['input', { input: ['vercel'] }, { 'a space first': ' ' + JSON.stringify(before), 'a return at the end': JSON.stringify(before) + '\r', 'a line behind it': JSON.stringify(before) + '\nmore', 'no object': '["vercel"]' }],
   ['answer', { input: ['FATAL'] }, { ...formsOf(after, 'tool_response'), 'the answer before the input': JSON.stringify({ ...rest, tool_input }) }],
